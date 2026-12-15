@@ -1,0 +1,217 @@
+[
+  {
+    "id": "20261212-122901",
+    "started": "2026-12-12T12:29:01",
+    "finished": "2026-12-12T13:19:45",
+    "status": "completed",
+    "period_label": "Last month",
+    "date_from": "13/11/2026",
+    "date_to": "12/12/2026",
+    "windows_total": 3,
+    "windows_done": 3,
+    "pub_type": "all",
+    "pub_type_label": "All publication types",
+    "district": "",
+    "browser": "firefox",
+    "records": 600,
+    "scrape_seconds": 3043.7,
+    "duration_seconds": 3043.8,
+    "exit_code": 0,
+    "csv_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.csv",
+    "json_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.json",
+    "translated_files": [],
+    "log_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\ui_data\\logs\\20261212-122901.log",
+    "command": "python mj_search_selenium.py --period 1m --type all --browser firefox --profile w1fykpx1.default-release --language pt --out output",
+    "config": {
+      "period_mode": "preset",
+      "period_spec": "1m",
+      "date_from": "",
+      "date_to": "",
+      "days": 7,
+      "pub_type": "all",
+      "district": "",
+      "nipc": "",
+      "entity": "",
+      "browser": "firefox",
+      "profile": "w1fykpx1.default-release",
+      "language": "pt",
+      "out_dir": "output",
+      "window_days": 10,
+      "timeout": 0,
+      "translate_inline": false,
+      "post_translate": false,
+      "post_translate_content": false
+    },
+    "warnings": [
+      "Window 1 (13/11/2026 -> 22/11/2026) hit the site's 200-result limit and is probably incomplete. Use fewer days per window (Advanced options) or a narrower type/district.",
+      "Window 2 (23/11/2026 -> 02/12/2026) hit the site's 200-result limit and is probably incomplete. Use fewer days per window (Advanced options) or a narrower type/district.",
+      "Window 3 (03/12/2026 -> 12/12/2026) hit the site's 200-result limit and is probably incomplete. Use fewer days per window (Advanced options) or a narrower type/district."
+    ],
+    "note": "",
+    "summary": {
+      "issues": [],
+      "files": [
+        {
+          "kind": "CSV",
+          "path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.csv",
+          "records": 600,
+          "size": "137.1 KB"
+        },
+        {
+          "kind": "JSON",
+          "path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.json",
+          "records": 600,
+          "size": "292.5 KB"
+        }
+      ],
+      "records": 600,
+      "unique_nif": 513,
+      "with_details": 600,
+      "with_content": 5,
+      "date_min": "21/11/2026",
+      "date_max": "11/12/2026",
+      "top_types": [
+        [
+          "PRESTAÇÃO DE CONTAS INDIVIDUAL",
+          546
+        ],
+        [
+          "Constituição de sociedade, designação de membro(s) de órgão(s) social(ais)",
+          14
+        ],
+        [
+          "Constituição de Associação/Fundação",
+          7
+        ],
+        [
+          "Convocatória",
+          3
+        ],
+        [
+          "PRESTAÇÃO DE CONTAS CONSOLIDADAS",
+          3
+        ]
+      ],
+      "ok": true
+    }
+  },
+  {
+    "id": "20261212-122659",
+    "started": "2026-12-12T12:26:59",
+    "finished": "2026-12-12T12:28:00",
+    "status": "failed",
+    "period_label": "Last month",
+    "date_from": "13/11/2026",
+    "date_to": "12/12/2026",
+    "windows_total": 3,
+    "windows_done": 1,
+    "pub_type": "all",
+    "pub_type_label": "All publication types",
+    "district": "",
+    "browser": "firefox",
+    "records": 0,
+    "scrape_seconds": 61.5,
+    "duration_seconds": 61.5,
+    "exit_code": 1,
+    "csv_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.csv",
+    "json_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.json",
+    "translated_files": [],
+    "log_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\ui_data\\logs\\20261212-122659.log",
+    "command": "python mj_search_selenium.py --period 1m --type all --browser firefox --profile prl5nl8x.default --language en --out output",
+    "config": {
+      "period_mode": "preset",
+      "period_spec": "1m",
+      "date_from": "",
+      "date_to": "",
+      "days": 7,
+      "pub_type": "all",
+      "district": "",
+      "nipc": "",
+      "entity": "",
+      "browser": "firefox",
+      "profile": "prl5nl8x.default",
+      "language": "en",
+      "out_dir": "output",
+      "window_days": 10,
+      "timeout": 0,
+      "translate_inline": false,
+      "post_translate": false,
+      "post_translate_content": false
+    },
+    "warnings": [],
+    "note": "The scraper stopped with a Python error (see the console).",
+    "summary": {
+      "issues": [],
+      "files": [
+        {
+          "kind": "CSV",
+          "path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.csv",
+          "records": 0,
+          "size": "151 B"
+        },
+        {
+          "kind": "JSON",
+          "path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261113_20261212.json",
+          "records": 0,
+          "size": "2 B"
+        }
+      ],
+      "records": 0,
+      "unique_nif": 0,
+      "with_details": 0,
+      "with_content": 0,
+      "date_min": "",
+      "date_max": "",
+      "top_types": [],
+      "ok": true
+    }
+  },
+  {
+    "id": "20261212-114819",
+    "started": "2026-12-12T11:48:19",
+    "finished": "2026-12-12T12:01:18",
+    "status": "completed",
+    "period_label": "Custom date range",
+    "date_from": "01/11/2026",
+    "date_to": "10/11/2026",
+    "windows_total": 1,
+    "windows_done": 1,
+    "pub_type": "all",
+    "pub_type_label": "All publication types",
+    "district": "",
+    "browser": "firefox",
+    "records": 200,
+    "scrape_seconds": 779.0,
+    "duration_seconds": 779.0,
+    "exit_code": 0,
+    "csv_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261101_20261110.csv",
+    "json_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\output\\publications_20261101_20261110.json",
+    "translated_files": [],
+    "log_path": "C:\\Users\\hp\\Desktop\\captcha-bypasser\\ui_data\\logs\\20261212-114819.log",
+    "command": "python mj_search_selenium.py --from 01/11/2026 --to 10/11/2026 --type all --browser firefox --profile default-release --language pt --out output",
+    "config": {
+      "period_mode": "custom",
+      "period_spec": "1m",
+      "date_from": "2026-11-01",
+      "date_to": "2026-11-10",
+      "days": 7,
+      "pub_type": "all",
+      "district": "",
+      "nipc": "",
+      "entity": "",
+      "browser": "firefox",
+      "profile": "default-release",
+      "language": "pt",
+      "out_dir": "output",
+      "window_days": 10,
+      "timeout": 0,
+      "translate_inline": false,
+      "post_translate": false,
+      "post_translate_content": false
+    },
+    "warnings": [
+      "Window 1 (01/11/2026 -> 10/11/2026) hit the site's result limit and is probably incomplete. Use fewer days per window or a narrower type/district."
+    ],
+    "note": ""
+  }
+]

@@ -1,0 +1,26 @@
+backend/.env
+.env
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+frontend/node_modules/
+backend/output/
+
+# Temporary / scratch files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+tmp/
+temp/
+.tmp/
+.cache/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json
+desktop/packaging/dist/
+desktop/packaging/build/

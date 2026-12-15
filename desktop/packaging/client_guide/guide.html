@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to use MJ Publications Scraper</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1f2937;
+         margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4px; color: #111827; }
+  .lead { font-size: 11.5pt; color: #4b5563; margin: 0 0 18px; }
+  h2 { font-size: 14pt; margin: 26px 0 8px; color: #111827; padding-bottom: 4px; border-bottom: 2px solid #2563eb;
+       break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 16px 0 6px; color: #111827; break-after: avoid; }
+  p { margin: 6px 0; }
+  ol, ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  b, strong { color: #111827; }
+  .ui { font-weight: 600; color: #1d4ed8; }
+  .path { font-family: Consolas, monospace; font-size: 9.5pt; background: #f3f4f6; padding: 1px 4px;
+          border-radius: 3px; }
+  figure { margin: 10px 0 14px; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d1d5db; border-radius: 6px; display: block; }
+  figcaption { font-size: 9pt; color: #6b7280; margin-top: 4px; }
+  .box { border-radius: 6px; padding: 10px 14px; margin: 12px 0; break-inside: avoid; }
+  .box p:first-child { margin-top: 0; } .box p:last-child { margin-bottom: 0; }
+  .tip { background: #eff6ff; border-left: 4px solid #2563eb; }
+  .warn { background: #fffbeb; border-left: 4px solid #d97706; }
+  .need { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+  .need div { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 10px; }
+  .need b { display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 10pt; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid #e5e7eb; }
+  th { background: #f3f4f6; font-weight: 600; }
+  tr { break-inside: avoid; }
+  td:first-child { width: 36%; font-weight: 600; color: #111827; }
+  .stages { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 8px 0; }
+  .stages span { background: #ecfdf5; color: #047857; border-radius: 10px; padding: 1px 9px; font-size: 9pt;
+                 font-weight: 600; }
+  .page-break { break-before: page; }
+  .toc { columns: 2; margin: 0 0 10px; padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<h1>How to use MJ Publications Scraper</h1>
+<p class="lead">This app collects company publications from the Portuguese Ministry of Justice website
+(publicacoes.mj.pt) and saves them as a spreadsheet you can open in Excel. You choose the dates, solve the
+website's "I'm not a robot" check, and the app does the rest.</p>
+
+<ol class="toc">
+  <li>What you need</li>
+  <li>Install the app (once)</li>
+  <li>Start a search</li>
+  <li>Solve the "I'm not a robot" check</li>
+  <li>Follow the progress</li>
+  <li>Your results</li>
+  <li>Getting every publication</li>
+  <li>If something goes wrong</li>
+</ol>
+
+<h2>1. What you need</h2>
+<div class="need">
+  <div><b>Windows 10 or 11</b>A normal Windows PC or laptop.</div>
+  <div><b>Microsoft Edge or Google Chrome</b>Edge is already on every Windows PC.</div>
+  <div><b>An internet connection</b>The app reads the publications from the website.</div>
+</div>
+<p>You do not need to install anything else.</p>
+
+<h2>2. Install the app (once)</h2>
+<ol>
+  <li>Download <b>MJ Publications Scraper.zip</b> from the link you received.</li>
+  <li>Find it in your <b>Downloads</b> folder, <b>right-click</b> it and choose <b>Extract All…</b>, then click
+      <b>Extract</b>.<br>
+      <i>Important: always extract it first. The app does not work if you open it from inside the zip.</i></li>
+  <li>A folder called <b>MJ Publications Scraper</b> opens. You can move this folder wherever you like (for example
+      to Documents). Keep everything inside it together.</li>
+  <li>Double-click <b>MJ Publications Scraper</b> (the blue "MJ" icon) to start the app.</li>
+</ol>
+
+<div class="warn box">
+  <p><b>"Windows protected your PC"?</b> The first time, Windows may show a blue warning because the app is new and
+  not from a big software company. Click <b>More info</b>, then <b>Run anyway</b>. You only need to do this once.</p>
+</div>
+<div class="tip box">
+  <p><b>Tip: put the app on your desktop.</b> Right-click <b>MJ Publications Scraper</b> &rarr; <b>Show more
+  options</b> &rarr; <b>Send to</b> &rarr; <b>Desktop (create shortcut)</b>.</p>
+</div>
+
+<h2>3. Start a search</h2>
+<ol>
+  <li>In the menu on the left, click <span class="ui">New scraping job</span>.</li>
+  <li>Under <b>Time period</b>, choose how far back to search: <b>Last week</b>, <b>Last month</b>, and so on,
+      or <b>Custom date range</b> to pick your own dates.</li>
+  <li>Optional: choose a <b>Publication type</b> or a <b>District</b> to narrow the search. Leave them as they are
+      to search everything.</li>
+  <li>Check the summary on the right, then click <span class="ui">Start scraping</span>.</li>
+</ol>
+<figure>
+  <img src="img/1_new_job.png" alt="The New scraping job page with the time period options and the Start scraping button">
+  <figcaption>The New scraping job page. The summary on the right shows how many "I'm not a robot" checks the search
+  will need.</figcaption>
+</figure>
+
+<h2>4. Solve the "I'm not a robot" check</h2>
+<p>After you click Start, a browser window opens on the Ministry of Justice website with your search already filled
+in. The app shows a yellow <b>Waiting for CAPTCHA</b> message. ("CAPTCHA" is the "I'm not a robot" check.)</p>
+<ol>
+  <li>In the <b>browser window</b>, tick the box <b>I'm not a robot</b>. If pictures appear, follow the
+      instructions (for example "select all squares with traffic lights").</li>
+  <li>Click the website's <b>Search</b> button.</li>
+  <li>That's it. <b>Leave the browser alone</b> from now on: the app opens each publication by itself.
+      Don't close the browser window or click in it while the app is working.</li>
+</ol>
+<figure>
+  <img src="img/2_captcha.png" alt="The Active scraping page waiting for the CAPTCHA">
+  <figcaption>The app is waiting for you to solve the check in the browser window.</figcaption>
+</figure>
+<div class="tip box">
+  <p><b>Longer periods need more than one check.</b> The website only allows searches of up to 10 days, so the app
+  splits longer periods into parts. You solve one check per part. When the next check is needed, the app shows
+  the yellow message again, and a Windows notification appears.</p>
+</div>
+
+<h2>5. Follow the progress</h2>
+<p>The <span class="ui">Active scraping</span> page shows what the app is doing. The steps light up green as they
+finish:</p>
+<div class="stages"><span>Prepare</span><span>Search &amp; CAPTCHA</span><span>Scraping data</span>
+<span>Saving files</span><span>Organizing &amp; verifying</span><span>Done</span></div>
+<figure>
+  <img src="img/3_scraping.png" alt="The Active scraping page while data is being collected">
+  <figcaption>Collecting data: 114 publications so far, about half way.</figcaption>
+</figure>
+<p>The buttons under <b>Controls</b>:</p>
+<ul>
+  <li><span class="ui">Stop scraping</span>: stops the search. <b>Everything collected so far is kept.</b></li>
+  <li><span class="ui">Skip current window</span>: skips the part that is waiting for the "I'm not a robot" check
+      (for example if the website keeps refusing it) and moves on to the next part.</li>
+  <li><span class="ui">Open output folder</span> and <span class="ui">View records</span>: see your results.</li>
+</ul>
+<p>You can use your computer for other things while the app works. Just leave its browser window open.</p>
+
+<h2>6. Your results</h2>
+<p>When the search has finished, every step is green and the app shows <b>100%</b>.</p>
+<figure>
+  <img src="img/4_done.png" alt="The progress card with every step finished at 100 percent">
+</figure>
+<h3>Look at the results in the app</h3>
+<p>Click <span class="ui">View records</span> (or <span class="ui">Extracted records</span> in the menu).
+Here you can:</p>
+<ul>
+  <li>type in the <b>search box</b> to find a company, NIF or word;</li>
+  <li>filter by <b>publication type</b> or <b>legal nature</b>;</li>
+  <li>click a column title to sort;</li>
+  <li>double-click a row (or click <span class="ui">Details</span>) to read the full publication;</li>
+  <li>click <span class="ui">Export CSV…</span> to save the list you are looking at, for example only the filtered
+      rows.</li>
+</ul>
+<figure>
+  <img src="img/5_records.png" alt="The Extracted records table with search and filters">
+</figure>
+<h3>Where the files are</h3>
+<p>Every search is saved automatically in:</p>
+<p><span class="path">Documents\MJ Publications Scraper\output</span></p>
+<ul>
+  <li>The <b>.csv</b> file opens in <b>Excel</b> (double-click it).</li>
+  <li>The <b>.json</b> file holds the same data, for other software. You can ignore it.</li>
+  <li>The file name shows the dates searched, for example <span class="path">publications_20261101_20261110.csv</span>
+      is 1 to 10 November 2026.</li>
+</ul>
+<p>Earlier searches are listed under <span class="ui">Scraping history</span>, where you can open their results
+again or run the same search again.</p>
+<h3>English copy</h3>
+<p>The publications are in Portuguese. To get an English copy, tick <b>Create an English copy when the run ends</b>
+before you start (under <b>Output</b>), or click <span class="ui">Translate…</span> on a finished search. The
+English copy is saved next to the original, with <span class="path">_en</span> at the end of its name.</p>
+
+<h2>7. Getting every publication</h2>
+<div class="warn box">
+  <p><b>The website shows at most 200 results per search.</b> If more than 200 publications match one part of
+  your period, the website only gives the 200 most recent, and the rest are missing.</p>
+</div>
+<p>If the app says <b>"Scraping completed, with warnings"</b> and a warning mentions the <b>200-result limit</b>,
+search again with smaller parts:</p>
+<ol>
+  <li>Go to <span class="ui">New scraping job</span> and choose the same dates.</li>
+  <li>Under <b>Output</b>, click <b>Advanced options</b>.</li>
+  <li>Set <b>Days per window</b> to <b>1</b>.</li>
+  <li>Click <span class="ui">Start scraping</span>.</li>
+</ol>
+<p>The app then searches one day at a time. This needs one "I'm not a robot" check per day, but nothing is missed.
+Choosing a <b>Publication type</b> or <b>District</b> also reduces the number of results per search.</p>
+
+<h2>8. If something goes wrong</h2>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>"Windows protected your PC"</td>
+      <td>Click <b>More info</b>, then <b>Run anyway</b>. This is normal the first time.</td></tr>
+  <tr><td>The app disappeared, or your antivirus shows a warning about it</td>
+      <td>Some antivirus programs block new apps by mistake. Restore it from the antivirus quarantine and allow it,
+      or ask the person who sent you the app for help.</td></tr>
+  <tr><td>The browser window does not open</td>
+      <td>Check your internet connection. The first search can take a minute while the app prepares the browser.
+      If it still fails, choose <b>Microsoft Edge</b> under <b>Browser</b> in New scraping job and try again.</td></tr>
+  <tr><td>Nothing happens after the "I'm not a robot" check</td>
+      <td>Make sure you also clicked the website's <b>Search</b> button.</td></tr>
+  <tr><td>The website keeps refusing the check</td>
+      <td>Solve it again and click Search. If it keeps failing, click <b>Skip current window</b> to move on, and
+      search that period again later.</td></tr>
+  <tr><td>I closed the browser window by mistake</td>
+      <td>The search stops, but everything collected so far is saved. Start a new search for the rest.</td></tr>
+  <tr><td>I want to close the app while it is searching</td>
+      <td>The app asks you first. Click <b>Yes</b>: it stops, saves what it has, then closes.</td></tr>
+  <tr><td>"Scraping completed, with warnings"</td>
+      <td>Read the warnings under <b>Job details</b> on the Active scraping page. If they mention the 200-result
+      limit, see section 7.</td></tr>
+</table>
+
+<div class="tip box">
+  <p><b>Asking for help.</b> Email the person who sent you this app and attach the <b>log</b> of the search. It
+  shows exactly what happened, and contains no passwords. To find it: click <span class="ui">Settings</span>, then
+  <span class="ui">Open app data folder</span>, and open the <b>logs</b> folder. Each file is named after the date
+  and time of a search, for example <span class="path">20261212-114819.log</span> is 12 December 2026 at 11:48.</p>
+</div>
+
+</body>
+</html>
