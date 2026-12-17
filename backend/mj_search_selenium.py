@@ -3,8 +3,9 @@ Selenium scraper for https://publicacoes.mj.pt/Pesquisa.aspx (publication detail
 
 Workflow
   1. The requested period (a week, months, years...) is split into windows of at most 10 days.
-  2. For each window the script opens the search page, pre-fills the form, and WAITS while YOU solve the
-     reCAPTCHA and press Search (the script never touches the captcha and does not click Search).
+  2. For each window the script opens the search page, pre-fills the form, and WAITS. You will see the
+     reCAPTCHA section on the page in the open browser window: solve it yourself, and once it is solved
+     click the Search button yourself. (The script never touches the captcha and does not click Search.)
   3. When the results grid appears, for every row it clicks 'Conteúdo', reads the publication details from the
      window that opens, closes that window, and goes on with the next row.
   4. When every row of a grid page is done it moves to the next page (up to 20 rows per page), and when the
@@ -12,7 +13,7 @@ Workflow
   5. The browser stays open until the whole period has been extracted. Results are written to CSV + JSON
      as they come in, so nothing is lost if you stop early (Ctrl+C) or close the window.
 
-Each window needs one captcha solve by you. While waiting, press Enter in this terminal to skip a window
+Each window needs one captcha solve + one Search click by you. While waiting, press Enter in this terminal to skip a window
 (for example when the site says there are no publications for it).
 
 Drives your INSTALLED Chrome, Edge or Firefox (Selenium Manager downloads the matching driver automatically
@@ -59,6 +60,8 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
+
+import recaptcha_checkbox_screenshot as shot
 
 URL = "https://publicacoes.mj.pt/Pesquisa.aspx"
 P = "ctl00_ContentPlaceHolderMain_"  # ASP.NET control id prefix (no '#')
@@ -348,6 +351,56 @@ def copy_chromium_profile(user_data: Path, profile_name: str) -> Path:
         print(f"  skipped {len(skipped)} locked/unreadable file(s) (is the browser still open?)")
     return root
 
+HERE = Path(__file__).resolve().parent
+EXT_DIR = HERE / "extensions" / "captchaplugin"
+PROFILE = HERE / "output" / "edge_ext_profile"
+WANT = {"enabled": True, "autoclick": False, "images": True}  # popup checkbox ids -> desired state
+
+
+def install_extension(profile: Path = PROFILE, ext_dir: Path = EXT_DIR, settings: dict = WANT) -> tuple[webdriver.Edge, str]:
+    """One call does it all: start Edge with the unpacked extension loaded, find its id, and set its popup
+    configuration (Solver enabled / Auto-click buttons / Solve image challenges) and verify it was saved.
+    Returns (driver, extension_id). Branded Chrome (>=137) ignores --load-extension; Edge still honours it."""
+    opts = webdriver.EdgeOptions()
+    opts.add_argument("--window-size=1280,900")
+    opts.add_argument(f"--user-data-dir={profile}")
+    opts.add_argument(f"--disable-extensions-except={ext_dir}")
+    opts.add_argument(f"--load-extension={ext_dir}")
+    opts.add_experimental_option("excludeSwitches", ["enable-logging", "disable-extensions"])
+    driver = webdriver.Edge(options=opts)
+    try:
+        ext_id = None
+        for _ in range(20):  # the extension's background page shows up a moment after start
+            for t in driver.execute_cdp_cmd("Target.getTargets", {})["targetInfos"]:
+                m = re.match(r"chrome-extension://([a-p]{32})/background\.js", t["url"])
+                if m:
+                    ext_id = m.group(1)
+            if ext_id:
+                break
+            time.sleep(0.5)
+        if not ext_id:
+            raise RuntimeError("The extension did not load (this browser build may block --load-extension).")
+
+        popup = f"chrome-extension://{ext_id}/popup.html"
+        driver.get(popup)
+        time.sleep(1.0)  # the popup loads the stored settings into its checkboxes
+        for el_id, want in settings.items():
+            box = driver.find_element(By.ID, el_id)
+            if box.is_selected() != want:
+                driver.execute_script("arguments[0].click()", box)  # fires 'change' -> settings::update
+                time.sleep(0.3)
+        time.sleep(1.0)
+        driver.get(popup)  # reload to verify they were persisted
+        time.sleep(1.0)
+        state = {i: driver.find_element(By.ID, i).is_selected() for i in settings}
+        print("Extension id:", ext_id, "| settings:", state)
+        if state != settings:
+            raise RuntimeError(f"settings not applied, wanted {settings}")
+        return driver, ext_id
+    except BaseException:
+        driver.quit()
+        raise
+
 
 def make_driver(name: str, headless: bool, profile_dir: Path | None = None,
                 profile_name: str | None = None) -> WebDriver:
@@ -464,6 +517,19 @@ def fill_form(driver: WebDriver, a: argparse.Namespace, d_from: str, d_to: str) 
           + (f", NIPC={a.nipc}" if a.nipc else "")
           + (f", entity={a.entity}" if a.entity else "")
           + (f", district={a.district}" if a.district else ""))
+
+def click_checkbox_by_screenshot(driver):
+    """One call: wait for the widget to paint, take a screenshot, find the checkbox in the image, convert the
+    pixel position to viewport coordinates and click it. Returns the Match (needed to check the tick later),
+    or None if the checkbox was not found in the screenshot."""
+    shot.wait_for_widget(driver)
+    img = shot.screenshot(driver)
+    m = shot.locate_checkbox(img)
+    if m is None:
+        return None
+    scale = img.shape[1] / driver.execute_script("return window.innerWidth")  # screenshot px -> CSS px
+    shot.click_viewport(driver, m.cx / scale, m.cy / scale)
+    return m
 
 
 TOKEN_JS = """const t = document.querySelector('textarea[name="g-recaptcha-response"]');
@@ -1186,6 +1252,13 @@ def main() -> int:
                 driver.get(URL)
                 switch_language(driver, a.language)
                 fill_form(driver, a, fmt(w_start), fmt(w_end))
+                # shot = out / f"form_filled_{label}.png"
+                # driver.save_screenshot(str(shot))
+                # print(f"Screenshot after filling form: {shot}")
+                m = click_checkbox_by_screenshot(driver)
+                if m is None:
+                    print("Checkbox not found in the screenshot.")
+                    return 1
                 print(">>> In the browser: solve the captcha, then press Search yourself.")
                 print(">>> (Press Enter here to skip this window.)")
                 enter.pressed.clear()
